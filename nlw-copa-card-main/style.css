@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body * {
+  font-family: "Roboto";
+}
+
+body {
+  background: linear-gradient(150deg, #0f2b05, #000000);
+  height: 100vh;
+
+  text-align: center;
+}
+
+header {
+  padding: 75px 0;
+}
+
+.card {
+  display: inline-block;
+  width: 354px;
+  height: 508px;
+
+  background-image: url(./assets/frança.svg);
+
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(-100px);
+  animation: appear 0.4s forwards;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card > img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #f7dd43;
+  margin-top: 115px;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.info {
+  margin-top: 98px;
+  color: white;
+  margin-left: 70px;
+  text-align: left;
+}
+
+.info h1 {
+  font-size: 18px;
+  line-height: 140%;
+}
+
+.info p {
+  font-size: 14px;
+  line-height: 160%;
+}
+
+#cards-container {
+  display: grid;
+  /* Cria 5 colunas de tamanhos iguais */
+  grid-template-columns: repeat(5, 1fr); 
+  /* Espaçamento entre os cards */
+  gap: 32px; 
+  /* Centraliza o grid na página */
+  max-width: fit-content;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* Ajuste para que o card não estoure o tamanho da coluna */
+.card {
+  margin: 0 auto; 
+  /* O resto do seu estilo de .card continua igual */
+}
+
+/* Quando a tela for menor que 1200px, mostra apenas 2 por linha */
+@media (max-width: 1200px) {
+  #cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Quando for celular, mostra 1 por linha */
+@media (max-width: 600px) {
+  #cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+
+
+/* Estilo padrão (Roxo/França) */
+.card {
+    background-image: url('./assets/frança.svg'); /* Ou o nome do seu bg padrão */
+    background-size: cover;
+}
+
+/* Estilo quando for BRASIL */
+.card.brasil {
+    background-image: url('./assets/brasil.svg') !important;
+}
+
+/* Se você quiser trocar a bandeirinha pequena lá dentro também via CSS: */
+.card.brasil .bandeira {
+    content: url('./assets/brasil.svg');
+}
+
+/* Padrão para todos os cards */
+.card {
+    background-size: cover;
+    background-position: center;
+}
+
+/* Tema Brasil */
+.card.brasil {
+    background-image: url('./assets/brasil.svg') !important;
+}
+
+/* Tema Argentina */
+.card.argentina {
+    background-image: url('./assets/argentina.svg') !important;
+}
+
+/* Tema Alemanha */
+.card.alemanha {
+    background-image: url('./assets/alemanha.svg') !important;
+}
